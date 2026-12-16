@@ -15,6 +15,7 @@ import org.fossify.commons.adapters.MyRecyclerViewListAdapter
 import org.fossify.commons.extensions.applyColorFilter
 import org.fossify.commons.extensions.beVisibleIf
 import org.fossify.commons.extensions.formatDateOrTime
+import org.fossify.commons.extensions.getProperPrimaryColor
 import org.fossify.commons.extensions.getContrastColor
 import org.fossify.commons.extensions.getTextSize
 import org.fossify.commons.extensions.setupViewBackground
@@ -190,6 +191,9 @@ abstract class BaseConversationsAdapter(
             arrayListOf(conversationAddress, conversationBodyShort, conversationDate).forEach {
                 it.setTextColor(textColor)
             }
+            // QUIK style: the date of unread conversations uses the theme color.
+            if (isUnread) conversationDate.setTextColor(activity.getProperPrimaryColor())
+            conversationDate.alpha = if (isUnread) 1f else 0.6f
 
             setupBadgeCount(unreadCountBadge, isUnread, conversation.unreadCount)
             // at group conversations we use an icon as the placeholder, not any letter

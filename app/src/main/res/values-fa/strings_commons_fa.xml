@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Persian for Fossify commons strings that have no Persian translation upstream. -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="add_contact" tools:override="true">افزودن مخاطب</string>
+    <string name="all_fossify_apps" tools:override="true">همه اپ‌های Fossify</string>
+    <string name="allow_alarm_scheduled_messages" tools:override="true">برای ارسال پیام‌های زمان‌بندی‌شده باید به اپ اجازه استفاده از هشدارها رو بدی.</string>
+    <string name="allow_notifications_incoming_messages" tools:override="true">برای نمایش پیام‌های دریافتی باید به اپ اجازه اعلان بدی.</string>
+    <string name="app_font" tools:override="true">فونت اپ</string>
+    <string name="apply_to_all_apps" tools:override="true">اعمال تم روی همه اپ‌های Fossify</string>
+    <string name="block_confirmation" tools:override="true">مطمئنی می‌خوای «%s» رو مسدود کنی؟</string>
+    <string name="change_date_and_time_format" tools:override="true">تغییر قالب تاریخ و ساعت</string>
+    <string name="color_customization" tools:override="true">ظاهر</string>
+    <string name="confirm_selection" tools:override="true">تأیید انتخاب</string>
+    <string name="contact_details" tools:override="true">جزئیات مخاطب</string>
+    <string name="deletion_confirmation" tools:override="true">مطمئنی می‌خوای %s رو حذف کنی؟</string>
+    <string name="empty_recycle_bin" tools:override="true">خالی کردن سطل زباله</string>
+    <string name="enables_more_customization" tools:override="true">امکان شخصی‌سازی بیشتر</string>
+    <string name="filename_without_json" tools:override="true">نام فایل (بدون ‎.json)</string>
+    <string name="filename_without_txt" tools:override="true">نام فایل (بدون ‎.txt)</string>
+    <string name="font" tools:override="true">فونت</string>
+    <string name="general_settings" tools:override="true">عمومی</string>
+    <string name="importing_some_entries_failed" tools:override="true">وارد کردن بعضی موارد ناموفق بود</string>
+    <string name="invalid_name" tools:override="true">نام شامل کاراکترهای نامعتبره</string>
+    <string name="loading" tools:override="true">در حال بارگذاری…</string>
+    <string name="migrating" tools:override="true">در حال انتقال</string>
+    <string name="more_info" tools:override="true">اطلاعات بیشتر</string>
+    <string name="move_items_into_recycle_bin" tools:override="true">انتقال موارد حذف‌شده به سطل زباله</string>
+    <string name="move_to_recycle_bin_confirmation" tools:override="true">مطمئنی می‌خوای %s به سطل زباله منتقل بشه؟</string>
+    <string name="no_entries_for_exporting" tools:override="true">موردی برای خروجی گرفتن پیدا نشد</string>
+    <string name="no_entries_for_importing" tools:override="true">موردی برای وارد کردن پیدا نشد</string>
+    <string name="notifications" tools:override="true">اعلان‌ها</string>
+    <string name="password" tools:override="true">رمز عبور</string>
+    <string name="password_protect_whole_app" tools:override="true">قفل رمز برای کل اپ</string>
+    <string name="recycle_bin_empty" tools:override="true">سطل زباله خالیه</string>
+    <string name="security" tools:override="true">امنیت</string>
+    <string name="show_the_recycle_bin" tools:override="true">نمایش سطل زباله</string>
+    <string name="system_sounds" tools:override="true">صداهای سیستم</string>
+    <string name="take_photo" tools:override="true">گرفتن عکس</string>
+    <string name="theme_and_colors" tools:override="true">تم و رنگ‌ها</string>
+    <string name="third_party_licences" tools:override="true">مجوزهای کتابخانه‌ها</string>
+    <string name="unknown_error_occurred" tools:override="true">یک خطای ناشناخته رخ داد</string>
+    <string name="use_24_hour_time_format" tools:override="true">استفاده از ساعت ۲۴ ساعته</string>
+    <string name="your_sounds" tools:override="true">صداهای شما</string>
+    <string name="name_taken" tools:override="true">فایل یا پوشه‌ای با این نام وجود داره</string>
+    <string name="system_service_disabled" tools:override="true">سرویس سیستمی انتخاب فایل در دسترس نیست</string>
+    <string name="app_icon_color_warning" tools:override="true">توجه: بعضی لانچرها تغییر رنگ آیکون رو درست پشتیبانی نمی‌کنن. اگه آیکون ناپدید شد، اپ رو از تنظیمات باز کن و رنگ سبز پیش‌فرض (#106D1F) رو برگردون.</string>
+    <string name="theme" tools:override="true">تم</string>
+</resources>

@@ -99,6 +99,7 @@ class SettingsActivity : SimpleActivity() {
 
         setupCustomizeColors()
         setupCustomizeNotifications()
+        setupVibration()
         setupUseEnglish()
         setupLanguage()
         setupManageBlockedNumbers()
@@ -173,27 +174,63 @@ class SettingsActivity : SimpleActivity() {
     }
 
     private fun setupUseEnglish() = binding.apply {
-        settingsUseEnglishHolder.beVisibleIf(
-            (config.wasUseEnglishToggled || Locale.getDefault().language != "en")
-                    && !isTiramisuPlus()
-        )
-        settingsUseEnglish.isChecked = config.useEnglish
-        settingsUseEnglishHolder.setOnClickListener {
-            settingsUseEnglish.toggle()
-            config.useEnglish = settingsUseEnglish.isChecked
-            exitProcess(0)
-        }
+        // Replaced by our own language picker below, which works on every Android version.
+        settingsUseEnglishHolder.beGone()
+    }
+
+    private fun langName(code: String) = when (code) {
+        "fa" -> "فارسی"
+        "en" -> "English"
+        else -> getString(R.string.follow_phone_language)
     }
 
     private fun setupLanguage() = binding.apply {
-        settingsLanguage.text = Locale.getDefault().displayLanguage
-        if (isTiramisuPlus()) {
-            settingsLanguageHolder.beVisible()
-            settingsLanguageHolder.setOnClickListener {
-                launchChangeAppLanguageIntent()
+        val prefs = org.fossify.messages.spam.AppPrefs
+        settingsLanguage.text = langName(prefs.lang(this@SettingsActivity))
+        settingsLanguageHolder.beVisible()
+        settingsLanguageHolder.setOnClickListener {
+            val codes = prefs.LANGS
+            val items = ArrayList(codes.mapIndexed { i, c -> RadioItem(i, langName(c)) })
+            RadioGroupDialog(this@SettingsActivity, items, codes.indexOf(prefs.lang(this@SettingsActivity))) {
+                val code = codes[it as Int]
+                if (code != prefs.lang(this@SettingsActivity)) {
+                    prefs.setLang(this@SettingsActivity, code)
+                    // Restart so every screen, notification and service picks up the new language.
+                    val restart = packageManager.getLaunchIntentForPackage(packageName)!!
+                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+                    startActivity(restart)
+                    exitProcess(0)
+                }
             }
-        } else {
-            settingsLanguageHolder.beGone()
+        }
+    }
+
+    private fun vibrationName(key: String) = getString(
+        when (key) {
+            "double" -> R.string.vibration_double
+            "triple" -> R.string.vibration_triple
+            "long" -> R.string.vibration_long
+            "heartbeat" -> R.string.vibration_heartbeat
+            "off" -> R.string.vibration_off
+            else -> R.string.vibration_default
+        }
+    )
+
+    private fun setupVibration() = binding.apply {
+        val prefs = org.fossify.messages.spam.AppPrefs
+        settingsSmsVibration.text = vibrationName(prefs.vibration(this@SettingsActivity))
+        settingsSmsVibrationHolder.setOnClickListener {
+            val keys = prefs.VIBRATIONS.map { it.first }
+            val items = ArrayList(keys.mapIndexed { i, k -> RadioItem(i, vibrationName(k)) })
+            RadioGroupDialog(this@SettingsActivity, items, keys.indexOf(prefs.vibration(this@SettingsActivity))) {
+                val key = keys[it as Int]
+                prefs.setVibration(this@SettingsActivity, key)
+                settingsSmsVibration.text = vibrationName(key)
+                prefs.vibrationPattern(this@SettingsActivity)?.takeIf { key != "off" }?.let { p ->
+                    val v = getSystemService(android.os.Vibrator::class.java)
+                    v?.vibrate(android.os.VibrationEffect.createWaveform(p, -1))
+                }
+            }
         }
     }
 

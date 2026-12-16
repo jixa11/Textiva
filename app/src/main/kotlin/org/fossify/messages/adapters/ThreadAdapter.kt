@@ -30,6 +30,8 @@ import com.bumptech.glide.request.target.Target
 import org.fossify.commons.adapters.MyRecyclerViewListAdapter
 import org.fossify.commons.dialogs.ConfirmationDialog
 import org.fossify.commons.extensions.applyColorFilter
+import android.provider.Telephony
+import androidx.core.view.updatePaddingRelative
 import org.fossify.commons.extensions.beGone
 import org.fossify.commons.extensions.beVisible
 import org.fossify.commons.extensions.beVisibleIf
@@ -430,6 +432,8 @@ class ThreadAdapter(
                 }
             }
 
+            threadMessageStatus.beGone()
+            threadMessageBody.updatePaddingRelative(end = activity.resources.getDimensionPixelSize(R.dimen.bubble_padding_h))
             threadMessageBody.apply {
                 background = AppCompatResources.getDrawable(activity, R.drawable.item_received_background)
                 setTextColor(textColor)
@@ -492,6 +496,7 @@ class ThreadAdapter(
                     setCompoundDrawables(null, null, null, null)
                 }
             }
+            setupStatusTicks(activity, this, message, contrastColor)
         }
     }
 
@@ -682,5 +687,30 @@ private class ThreadItemDiffCallback : DiffUtil.ItemCallback<ThreadItem>() {
             is ThreadSent -> oldItem.delivered == (newItem as ThreadSent).delivered
             is Message -> Message.areContentsTheSame(oldItem, newItem as Message)
         }
+    }
+
+}
+
+/** One tick = sent, two ticks = delivered, clock = still sending. */
+private fun setupStatusTicks(activity: android.content.Context, b: ItemMessageBinding, message: Message, color: Int) {
+    val icon = when {
+        message.isScheduled -> null
+        message.type == Telephony.Sms.MESSAGE_TYPE_OUTBOX || message.type == Telephony.Sms.MESSAGE_TYPE_QUEUED ->
+            org.fossify.commons.R.drawable.ic_clock_vector
+        message.type == Telephony.Sms.MESSAGE_TYPE_FAILED -> null
+        !message.isMMS && message.status == Telephony.Sms.STATUS_COMPLETE -> R.drawable.ic_tick_double
+        else -> R.drawable.ic_tick_single
+    }
+    val padH = activity.resources.getDimensionPixelSize(R.dimen.bubble_padding_h)
+    if (icon == null) {
+        b.threadMessageStatus.beGone()
+        b.threadMessageBody.updatePaddingRelative(end = padH)
+    } else {
+        b.threadMessageStatus.setImageResource(icon)
+        b.threadMessageStatus.applyColorFilter(color)
+        b.threadMessageStatus.alpha = 1f
+        b.threadMessageStatus.beVisible()
+        // Leave room at the end of the bubble so the ticks never cover text.
+        b.threadMessageBody.updatePaddingRelative(end = padH + (24 * activity.resources.displayMetrics.density).toInt())
     }
 }

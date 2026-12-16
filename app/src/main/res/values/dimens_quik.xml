@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- QUIK-like look. -->
+<resources>
+    <dimen name="bubble_radius">20dp</dimen>
+    <dimen name="bubble_tail_radius">5dp</dimen>
+    <dimen name="bubble_padding_h">13dp</dimen>
+    <dimen name="bubble_padding_v">8dp</dimen>
+    <dimen name="bubble_avatar_size">34dp</dimen>
+    <dimen name="compose_radius">24dp</dimen>
+    <dimen name="send_button_size">44dp</dimen>
+</resources>

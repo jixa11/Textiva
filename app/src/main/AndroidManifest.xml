@@ -4,6 +4,7 @@
     android:installLocation="auto">
 
     <uses-permission android:name="android.permission.READ_SMS" />
+    <uses-permission android:name="android.permission.VIBRATE" />
     <uses-permission android:name="android.permission.WRITE_SMS" />
     <uses-permission android:name="android.permission.SEND_SMS" />
     <uses-permission android:name="android.permission.RECEIVE_SMS" />
@@ -36,7 +37,9 @@
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_launcher_name"
         android:roundIcon="@mipmap/ic_launcher"
-        android:theme="@style/AppTheme">
+        android:supportsRtl="false"
+        android:theme="@style/AppTheme"
+        tools:replace="android:supportsRtl">
 
         <activity
             android:name=".activities.SplashActivity"
@@ -138,6 +141,30 @@
             android:label="@string/blocked_numbers"
             android:parentActivityName=".activities.SettingsActivity"
             tools:replace="android:label" />
+
+        <!-- Lets AppCompat apply the in-app language on Android 12 and older. -->
+        <service
+            android:name="androidx.appcompat.app.AppLocalesMetadataHolderService"
+            android:enabled="false"
+            android:exported="false">
+            <meta-data
+                android:name="autoStoreLocales"
+                android:value="true" />
+        </service>
+
+        <activity
+            android:name=".spam.SpamActivity"
+            android:configChanges="orientation"
+            android:exported="false"
+            android:label="@string/spam_folder"
+            android:parentActivityName=".activities.MainActivity" />
+
+        <activity
+            android:name=".spam.SpamRulesActivity"
+            android:configChanges="orientation"
+            android:exported="false"
+            android:label="@string/spam_rules"
+            android:parentActivityName=".spam.SpamActivity" />
 
         <activity
             android:name=".activities.ManageBlockedKeywordsActivity"

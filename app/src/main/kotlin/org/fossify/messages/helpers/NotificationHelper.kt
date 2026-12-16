@@ -27,7 +27,9 @@ import org.fossify.messages.receivers.DeleteSmsReceiver
 import org.fossify.messages.receivers.DirectReplyReceiver
 import org.fossify.messages.receivers.MarkAsReadReceiver
 
-class NotificationHelper(private val context: Context) {
+class NotificationHelper(baseContext: Context) {
+    // Receivers and services use the app context; make sure texts follow the in-app language.
+    private val context: Context = org.fossify.messages.spam.AppPrefs.wrap(baseContext)
 
     private val notificationManager = context.notificationManager
     private val soundUri get() = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
@@ -49,7 +51,7 @@ class NotificationHelper(private val context: Context) {
         val hasCustomNotifications =
             context.config.customNotifications.contains(threadId.toString())
         val notificationChannelId =
-            if (hasCustomNotifications) threadId.toString() else NOTIFICATION_CHANNEL_ID
+            if (hasCustomNotifications) threadId.toString() else org.fossify.messages.spam.AppPrefs.smsChannelId(context)
         if (!hasCustomNotifications) {
             createChannel(notificationChannelId, context.getString(R.string.channel_received_sms))
         }
@@ -193,7 +195,7 @@ class NotificationHelper(private val context: Context) {
         val hasCustomNotifications =
             context.config.customNotifications.contains(threadId.toString())
         val notificationChannelId =
-            if (hasCustomNotifications) threadId.toString() else NOTIFICATION_CHANNEL_ID
+            if (hasCustomNotifications) threadId.toString() else org.fossify.messages.spam.AppPrefs.smsChannelId(context)
         if (!hasCustomNotifications) {
             createChannel(notificationChannelId, context.getString(R.string.message_not_sent_short))
         }
@@ -241,7 +243,12 @@ class NotificationHelper(private val context: Context) {
             setBypassDnd(false)
             enableLights(true)
             setSound(soundUri, audioAttributes)
-            enableVibration(true)
+            val pattern = org.fossify.messages.spam.AppPrefs.vibrationPattern(context)
+            when {
+                org.fossify.messages.spam.AppPrefs.vibration(context) == "off" -> enableVibration(false)
+                pattern != null -> { enableVibration(true); vibrationPattern = pattern }
+                else -> enableVibration(true)
+            }
             notificationManager.createNotificationChannel(this)
         }
     }

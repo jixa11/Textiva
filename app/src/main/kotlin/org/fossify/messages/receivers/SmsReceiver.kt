@@ -4,6 +4,9 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.provider.Telephony
+import android.util.Log
+import org.fossify.messages.spam.SpamClassifier
+import org.fossify.messages.spam.SpamDb
 import org.fossify.commons.extensions.baseConfig
 import org.fossify.commons.extensions.getMyContactsCursor
 import org.fossify.commons.extensions.isNumberBlocked
@@ -44,34 +47,57 @@ class SmsReceiver : BroadcastReceiver() {
                 val subject = parts.last().pseudoSubject.orEmpty()
                 val status = parts.last().status
                 val body = buildString { parts.forEach { append(it.messageBody.orEmpty()) } }
-
-                if (isMessageFilteredOut(appContext, body)) return@ensureBackgroundThread
-                if (appContext.isNumberBlocked(address)) return@ensureBackgroundThread
-                if (appContext.baseConfig.blockUnknownNumbers) {
-                    val privateCursor =
-                        appContext.getMyContactsCursor(favoritesOnly = false, withPhoneNumbersOnly = true)
-                    val result = SimpleContactsHelper(appContext).existsSync(address, privateCursor)
-                    if (result == ContactLookupResult.NotFound) return@ensureBackgroundThread
-                }
-
-                val date = System.currentTimeMillis()
-                val threadId = appContext.getThreadId(address)
                 val subscriptionId = intent.getIntExtra("subscription", -1)
 
-                handleMessageSync(
-                    context = appContext,
-                    address = address,
-                    subject = subject,
-                    body = body,
-                    date = date,
-                    threadId = threadId,
-                    subscriptionId = subscriptionId,
-                    status = status
-                )
+                process(appContext, address, subject, body, status, subscriptionId)
             } finally {
                 pending.finish()
             }
         }
+    }
+
+    /**
+     * Everything after the radio part, shared with the debug-only test receiver.
+     * @return "SPAM", "INBOX" or "BLOCKED".
+     */
+    fun process(
+        appContext: Context,
+        address: String,
+        subject: String,
+        body: String,
+        status: Int,
+        subscriptionId: Int,
+    ): String {
+        if (isMessageFilteredOut(appContext, body)) return "BLOCKED"
+        if (appContext.isNumberBlocked(address)) return "BLOCKED"
+        if (appContext.baseConfig.blockUnknownNumbers) {
+            val privateCursor =
+                appContext.getMyContactsCursor(favoritesOnly = false, withPhoneNumbersOnly = true)
+            val result = SimpleContactsHelper(appContext).existsSync(address, privateCursor)
+            if (result == ContactLookupResult.NotFound) return "BLOCKED"
+        }
+
+        val date = System.currentTimeMillis()
+
+        // Ads go to our spam folder only: never into the shared SMS store, no notification.
+        val spamReason = SpamClassifier.check(appContext, address, body)
+        Log.i("SmsGuard", (if (spamReason != null) "SPAM($spamReason) " else "INBOX ") + address)
+        if (spamReason != null) {
+            SpamDb.get(appContext).addSpam(address, body, date, spamReason)
+            return "SPAM"
+        }
+
+        handleMessageSync(
+            context = appContext,
+            address = address,
+            subject = subject,
+            body = body,
+            date = date,
+            threadId = appContext.getThreadId(address),
+            subscriptionId = subscriptionId,
+            status = status
+        )
+        return "INBOX"
     }
 
     private fun handleMessageSync(

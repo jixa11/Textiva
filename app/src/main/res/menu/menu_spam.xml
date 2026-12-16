@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/spam_rules"
+        android:title="@string/spam_rules"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/spam_clean_old"
+        android:title="@string/spam_clean_old"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/spam_delete_all"
+        android:title="@string/spam_delete_all"
+        app:showAsAction="never" />
+</menu>

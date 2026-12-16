@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="spam_folder">پوشه اسپم</string>
+    <string name="spam_folder_count">اسپم (%d)</string>
+    <string name="spam_rules">استثناها و قوانین اسپم</string>
+    <string name="spam_search_hint">جستجو در اسپم (فرستنده یا متن)</string>
+    <string name="spam_empty">پوشه اسپم خالیه</string>
+    <string name="spam_restore">برگردون به صندوق</string>
+    <string name="spam_always_allow">همیشه از این فرستنده بیاد</string>
+    <string name="spam_delete">حذف</string>
+    <string name="spam_restored">برگشت به صندوق</string>
+    <string name="spam_sender_allowed">پیام‌های %s دیگه اسپم نمیشن</string>
+    <string name="spam_delete_all">حذف همه اسپم‌ها</string>
+    <string name="spam_delete_all_confirm">همه %d پیام اسپم برای همیشه پاک بشن؟</string>
+    <string name="spam_clean_old">پاکسازی تبلیغات قبلی صندوق</string>
+    <string name="spam_scanning">در حال بررسی صندوق…</string>
+    <string name="spam_clean_confirm">%d پیام تبلیغاتی توی صندوق پیدا شد. منتقل بشن به پوشه اسپم؟\n(از پوشه اسپم قابل برگردوندن هستن)</string>
+    <string name="spam_clean_none">تبلیغی توی صندوق پیدا نشد</string>
+    <string name="spam_moved">%d پیام منتقل شد</string>
+    <string name="spam_move">منتقل کن</string>
+    <string name="spam_rules_help">«همیشه بیاد» یعنی حتی اگه تبلیغ باشه وارد صندوق بشه (مثلاً فرستنده Snapp و کلمه تخفیف).\n«همیشه اسپم» یعنی بره توی پوشه اسپم.\nبرای حذف قانون، روی اون بزن.</string>
+    <string name="spam_rules_empty">هنوز قانونی نذاشتی</string>
+    <string name="spam_add_rule">قانون جدید</string>
+    <string name="spam_rule_sender_hint">فرستنده (مثلاً Snapp) – خالی = همه</string>
+    <string name="spam_rule_keyword_hint">کلمه در متن (مثلاً تخفیف) – خالی = همه</string>
+    <string name="spam_rule_allow_switch">همیشه بیاد (خاموش = همیشه اسپم)</string>
+    <string name="spam_rule_allow">✅ همیشه بیاد</string>
+    <string name="spam_rule_block">⛔ همیشه اسپم</string>
+    <string name="spam_rule_detail">فرستنده: %1$s\nکلمه: %2$s</string>
+    <string name="spam_rule_any_sender">هر کسی</string>
+    <string name="spam_rule_any_text">هر متنی</string>
+    <string name="spam_rule_delete_confirm">این قانون حذف بشه؟</string>
+    <string name="spam_mark_sender">اسپم کردن این فرستنده</string>
+    <string name="spam_sender_blocked">از این به بعد پیام‌های %s میره توی اسپم</string>
+    <string name="follow_phone_language">زبان گوشی</string>
+    <string name="sms_vibration">ویبره پیامک</string>
+    <string name="vibration_double">دوتایی (پیش‌فرض)</string>
+    <string name="vibration_triple">سه‌تایی</string>
+    <string name="vibration_long">بلند</string>
+    <string name="vibration_heartbeat">ضربان قلب</string>
+    <string name="vibration_default">مثل بقیه اپ‌ها</string>
+    <string name="vibration_off">بدون ویبره</string>
+    <string name="spam_reason_rule">قانون شما</string>
+    <string name="spam_reason_optout">لغو۱۱</string>
+    <string name="spam_reason_keywords">کلمات تبلیغاتی</string>
+    <string name="spam_cat_all">همه</string>
+    <string name="spam_cat_operator">اپراتور</string>
+    <string name="spam_cat_shopping">خرید و غذا</string>
+    <string name="spam_cat_finance">بانک و وام</string>
+    <string name="spam_cat_other">سایر</string>
+</resources>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Persian for strings Fossify's own translation is missing. -->
+<resources>
+    <string name="group_message_send_description">پیام گروهی MMS همه جواب‌ها رو توی یک گفتگو نگه می‌داره، ولی ممکنه اپراتور هزینه بگیره. ارسال جداگانه برای هر نفر یک پیامک معمولی می‌فرسته.</string>
+    <string name="export_blocked_keywords">خروجی گرفتن از کلمات مسدود</string>
+    <string name="import_blocked_keywords">وارد کردن کلمات مسدود</string>
+    <string name="sms_error_radio_unavailable">ارسال نشد: شبکه موبایل در دسترس نیست</string>
+    <string name="sms_error_encoding">ارسال نشد: متن قابل پردازش نبود</string>
+    <string name="sms_error_limit_exceeded">ارسال نشد: به سقف ارسال رسیدی</string>
+    <string name="sms_error_fixed_dialing">ارسال نشد: توسط شماره‌های ثابت (FDN) مسدود شده</string>
+    <string name="sms_error_short_code_not_allowed">ارسال نشد. دسترسی پیامک ویژه رو بررسی کن</string>
+    <string name="sms_error_network_rejected">ارسال نشد: شبکه پیام رو رد کرد</string>
+    <string name="sms_error_invalid_arguments">ارسال نشد: اطلاعات ارسال نامعتبره</string>
+    <string name="sms_error_invalid_state">ارسال نشد: گوشی آماده نیست</string>
+    <string name="sms_error_no_memory">ارسال نشد: حافظه کافی نیست</string>
+    <string name="sms_error_invalid_format">ارسال نشد: قالب پیام اشتباهه</string>
+    <string name="sms_error_system">ارسال نشد: خطای سرویس گوشی</string>
+    <string name="sms_error_modem">ارسال نشد: خطای ارتباط گوشی</string>
+    <string name="sms_error_network">ارسال نشد: خطای شبکه</string>
+    <string name="sms_error_service_center">ارسال نشد. شماره مرکز پیام رو بررسی کن</string>
+    <string name="sms_error_not_allowed">ارسال نشد: اجازه ارسال نیست</string>
+    <string name="message_send_retry_later">ارسال نشد. بعداً دوباره امتحان کن</string>
+    <string name="sms_error_cancelled">ارسال لغو شد</string>
+    <string name="sms_error_not_supported">ارسال نشد: روش ارسال پشتیبانی نمی‌شه</string>
+    <string name="sms_error_bluetooth">ارسال نشد: خطای بلوتوث</string>
+    <string name="sms_error_emergency">ارسال نشد: حالت اضطراری فعاله</string>
+    <string name="sms_error_no_sim_selected">ارسال نشد: یک سیم‌کارت برای پیام انتخاب کن</string>
+    <string name="sms_error_user_not_allowed">ارسال نشد: این کاربر اجازه ارسال پیام نداره</string>
+    <string name="sms_error_network_not_ready">ارسال نشد: شبکه آماده نیست</string>
+    <string name="sms_error_sim_missing">ارسال نشد: سیم‌کارت پیدا نشد</string>
+    <string name="sms_error_call_in_progress">ارسال نشد. بعد از تماس دوباره امتحان کن</string>
+    <string name="sms_error_access_barred">ارسال نشد: دسترسی به شبکه مسدوده</string>
+    <string name="mms_error_invalid_apn">ارسال نشد. تنظیمات APN رو بررسی کن</string>
+    <string name="mms_error_connection">ارسال نشد: اتصال به اپراتور برقرار نشد</string>
+    <string name="mms_error_http">ارسال نشد: درخواست به اپراتور ناموفق بود</string>
+    <string name="mms_error_io">ارسال نشد: دسترسی به محتوا ممکن نشد</string>
+    <string name="mms_error_configuration">ارسال نشد: تنظیمات اپراتور در دسترس نیست</string>
+    <string name="mms_error_no_network">ارسال نشد: اینترنت موبایل وصل نیست</string>
+    <string name="message_send_sim_unavailable">ارسال نشد: سیم‌کارت در دسترس نیست</string>
+    <string name="mms_error_sim_inactive">ارسال نشد: سیم‌کارت غیرفعاله</string>
+    <string name="mms_error_data_disabled">ارسال نشد. اینترنت موبایل رو بررسی کن</string>
+    <string name="mms_error_carrier_disabled">ارسال نشد: اپراتور اجازه MMS نمی‌ده</string>
+    <string name="faq_4_title">چرا جواب پیام‌های گروهی من برای بقیه جدا جدا می‌ره؟</string>
+    <string name="faq_4_text">باید گزینه «ارسال پیام‌های گروهی به صورت MMS» رو توی تنظیمات روشن کنی.</string>
+    <string name="play">پخش</string>
+    <string name="pause">مکث</string>
+</resources>

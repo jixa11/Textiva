@@ -859,9 +859,16 @@ class ThreadActivity : SimpleActivity() {
         val textColor = getProperTextColor()
 
         binding.messageHolder.apply {
-            threadSendMessage.setTextColor(textColor)
+            // QUIK-style: round send button in the theme color, pill-shaped message box.
+            val sendColor = getProperPrimaryColor()
+            threadSendMessage.background?.mutate()?.applyColorFilter(sendColor)
+            threadSendMessage.setTextColor(sendColor.getContrastColor())
             threadSendMessage.compoundDrawables.forEach {
-                it?.applyColorFilter(textColor)
+                it?.applyColorFilter(sendColor.getContrastColor())
+            }
+            (threadTypeMessage.background?.mutate() as? android.graphics.drawable.GradientDrawable)?.apply {
+                setColor(androidx.core.graphics.ColorUtils.setAlphaComponent(textColor, 0x12))
+                setStroke((resources.displayMetrics.density).toInt(), androidx.core.graphics.ColorUtils.setAlphaComponent(textColor, 0x40))
             }
 
             confirmManageContacts.applyColorFilter(textColor)
@@ -1374,14 +1381,7 @@ class ThreadActivity : SimpleActivity() {
                 conversationsDB.markRead(threadId)
             }
 
-            if (i == cnt - 1 && (message.type == Telephony.Sms.MESSAGE_TYPE_SENT)) {
-                items.add(
-                    ThreadSent(
-                        messageId = message.id,
-                        delivered = message.status == Telephony.Sms.STATUS_COMPLETE
-                    )
-                )
-            }
+            // Sent/delivered is shown as ticks inside each bubble (ThreadAdapter.setupStatusTicks).
             prevSIMId = message.subscriptionId
         }
 
@@ -1917,7 +1917,9 @@ class ThreadActivity : SimpleActivity() {
         } else {
             R.string.sms
         }
-        binding.messageHolder.threadSendMessage.setText(stringId)
+        // No SMS/MMS label under the icon (QUIK style); keep it for accessibility only.
+        binding.messageHolder.threadSendMessage.text = ""
+        binding.messageHolder.threadSendMessage.contentDescription = getString(stringId)
     }
 
     private fun showScheduledMessageInfo(message: Message) {
@@ -2037,7 +2039,7 @@ class ThreadActivity : SimpleActivity() {
             R.drawable.ic_send_vector
         }
         ResourcesCompat.getDrawable(resources, drawableResId, theme)?.apply {
-            applyColorFilter(getProperTextColor())
+            applyColorFilter(getProperPrimaryColor().getContrastColor())
             binding.messageHolder.threadSendMessage.setCompoundDrawablesWithIntrinsicBounds(
                 null, this, null, null
             )

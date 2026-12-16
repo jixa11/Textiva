@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ad filter strings (English default; Persian in values-fa). -->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <string name="spam_folder">Spam folder</string>
+    <string name="spam_folder_count">Spam (%d)</string>
+    <string name="spam_rules">Spam rules and exceptions</string>
+    <string name="spam_search_hint">Search spam (sender or text)</string>
+    <string name="spam_empty">Spam folder is empty</string>
+    <string name="spam_restore">Move back to inbox</string>
+    <string name="spam_always_allow">Always allow this sender</string>
+    <string name="spam_delete">Delete</string>
+    <string name="spam_restored">Moved back to inbox</string>
+    <string name="spam_sender_allowed">Messages from %s will no longer be spam</string>
+    <string name="spam_delete_all">Delete all spam</string>
+    <string name="spam_delete_all_confirm">Permanently delete all %d spam messages?</string>
+    <string name="spam_clean_old">Clean old ads from inbox</string>
+    <string name="spam_scanning">Scanning inbox…</string>
+    <string name="spam_clean_confirm">Found %d ad messages in the inbox. Move them to the spam folder?
+(You can move them back from the spam folder)</string>
+    <string name="spam_clean_none">No ads found in the inbox</string>
+    <string name="spam_moved">%d messages moved</string>
+    <string name="spam_move">Move</string>
+    <string name="spam_rules_help">"Always allow" lets a message into the inbox even if it looks like an ad (e.g. sender Snapp and word discount).
+"Always spam" sends it to the spam folder.
+Tap a rule to delete it.</string>
+    <string name="spam_rules_empty">No rules yet</string>
+    <string name="spam_add_rule">New rule</string>
+    <string name="spam_rule_sender_hint">Sender (e.g. Snapp) – empty = anyone</string>
+    <string name="spam_rule_keyword_hint">Word in text (e.g. discount) – empty = any</string>
+    <string name="spam_rule_allow_switch">Always allow (off = always spam)</string>
+    <string name="spam_rule_allow">✅ Always allow</string>
+    <string name="spam_rule_block">⛔ Always spam</string>
+    <string name="spam_rule_detail">Sender: %1$s
+Word: %2$s</string>
+    <string name="spam_rule_any_sender">Anyone</string>
+    <string name="spam_rule_any_text">Any text</string>
+    <string name="spam_rule_delete_confirm">Delete this rule?</string>
+    <string name="spam_mark_sender">Mark this sender as spam</string>
+    <string name="spam_sender_blocked">Messages from %s will now go to spam</string>
+    <string name="follow_phone_language">Phone language</string>
+    <string name="sms_vibration">SMS vibration</string>
+    <string name="vibration_double">Double (default)</string>
+    <string name="vibration_triple">Triple</string>
+    <string name="vibration_long">Long</string>
+    <string name="vibration_heartbeat">Heartbeat</string>
+    <string name="vibration_default">Same as other apps</string>
+    <string name="vibration_off">No vibration</string>
+    <string name="spam_reason_rule">Your rule</string>
+    <string name="spam_reason_optout">Opt-out code</string>
+    <string name="spam_reason_keywords">Ad keywords</string>
+    <string name="spam_cat_all">All</string>
+    <string name="spam_cat_operator">Operator</string>
+    <string name="spam_cat_shopping">Shopping &amp; food</string>
+    <string name="spam_cat_finance">Banks &amp; loans</string>
+    <string name="spam_cat_other">Other</string>
+</resources>

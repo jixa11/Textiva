@@ -82,6 +82,13 @@ android {
                 signingConfig = signingConfigs.getByName("release")
             }
         }
+        // Optimized build that installs over the debug app (same id and key), so data is kept.
+        register("fast") {
+            initWith(getByName("release"))
+            applicationIdSuffix = ".debug"
+            signingConfig = signingConfigs.getByName("debug")
+            matchingFallbacks += listOf("release")
+        }
     }
 
     flavorDimensions.add("variants")
@@ -115,7 +122,7 @@ android {
         )
     }
 
-    namespace = project.property("APP_ID").toString()
+    namespace = "org.fossify.messages"
 
     lint {
         checkReleaseBuilds = false

@@ -5,7 +5,7 @@
     android:id="@+id/thread_message_holder"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginTop="@dimen/small_margin"
+    android:layout_marginTop="@dimen/tiny_margin"
     android:foreground="@drawable/selector"
     android:paddingHorizontal="@dimen/activity_margin">
 
@@ -20,8 +20,8 @@
 
         <ImageView
             android:id="@+id/thread_message_sender_photo"
-            android:layout_width="@dimen/list_icon_size_medium"
-            android:layout_height="@dimen/list_icon_size_medium"
+            android:layout_width="@dimen/bubble_avatar_size"
+            android:layout_height="@dimen/bubble_avatar_size"
             android:layout_alignBottom="@+id/thread_message_body"
             android:layout_alignParentStart="true"
             android:layout_marginEnd="@dimen/medium_margin"
@@ -59,11 +59,25 @@
             android:layout_marginVertical="@dimen/tiny_margin"
             android:layout_toEndOf="@id/thread_message_sender_photo"
             android:autoLink="email|web"
+            android:textAlignment="textStart"
             android:background="@drawable/item_received_background"
             android:drawablePadding="8dp"
-            android:padding="@dimen/normal_margin"
+            android:paddingHorizontal="@dimen/bubble_padding_h"
+            android:paddingVertical="@dimen/bubble_padding_v"
             android:textSize="@dimen/normal_text_size"
             tools:drawableEndCompat="@drawable/scheduled_message_icon"
             tools:text="Message content" />
+
+        <!-- Sent status inside the bubble: one tick sent, two ticks delivered. -->
+        <ImageView
+            android:id="@+id/thread_message_status"
+            android:layout_width="17dp"
+            android:layout_height="17dp"
+            android:layout_alignEnd="@+id/thread_message_body"
+            android:layout_alignBottom="@+id/thread_message_body"
+            android:layout_marginEnd="9dp"
+            android:layout_marginBottom="6dp"
+            android:visibility="gone"
+            tools:ignore="ContentDescription" />
     </RelativeLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

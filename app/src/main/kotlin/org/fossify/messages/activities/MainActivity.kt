@@ -33,6 +33,7 @@ import org.fossify.commons.extensions.getProperTextColor
 import org.fossify.commons.extensions.hideKeyboard
 import org.fossify.commons.extensions.openNotificationSettings
 import org.fossify.commons.extensions.toast
+import org.fossify.commons.extensions.getAlertDialogBuilder
 import org.fossify.commons.extensions.underlineText
 import org.fossify.commons.extensions.updateTextColors
 import org.fossify.commons.extensions.viewBinding
@@ -177,6 +178,10 @@ class MainActivity : SimpleActivity() {
 
         binding.mainMenu.requireToolbar().setOnMenuItemClickListener { menuItem ->
             when (menuItem.itemId) {
+                R.id.show_spam -> {
+                    hideKeyboard()
+                    startActivity(Intent(applicationContext, org.fossify.messages.spam.SpamActivity::class.java))
+                }
                 R.id.show_recycle_bin -> launchRecycleBin()
                 R.id.show_archived -> launchArchivedConversations()
                 R.id.settings -> launchSettings()
@@ -275,6 +280,7 @@ class MainActivity : SimpleActivity() {
 
     private fun initMessenger() {
         checkWhatsNewDialog()
+        offerOldAdsCleanup()
         storeStateVariables()
         getCachedConversations()
         binding.noConversationsPlaceholder2.setOnClickListener {
@@ -283,6 +289,32 @@ class MainActivity : SimpleActivity() {
 
         binding.conversationsFab.setOnClickListener {
             launchNewConversation()
+        }
+    }
+
+    /**
+     * First run only: ads that arrived before Textiva was installed are still in the inbox,
+     * so find them once and offer to move them to the spam folder.
+     */
+    private fun offerOldAdsCleanup() {
+        if (org.fossify.messages.spam.AppPrefs.firstScanDone(this)) return
+        ensureBackgroundThread {
+            val found = org.fossify.messages.spam.SpamActions.findOldAds(this)
+            runOnUiThread {
+                org.fossify.messages.spam.AppPrefs.setFirstScanDone(this)
+                if (found.isEmpty() || isFinishing) return@runOnUiThread
+                getAlertDialogBuilder()
+                    .setMessage(getString(R.string.spam_clean_confirm, found.size))
+                    .setPositiveButton(R.string.spam_move) { _, _ ->
+                        ensureBackgroundThread {
+                            val moved = org.fossify.messages.spam.SpamActions.moveOldAds(this, found)
+                            toast(getString(R.string.spam_moved, moved))
+                            runOnUiThread { getCachedConversations() }
+                        }
+                    }
+                    .setNegativeButton(org.fossify.commons.R.string.cancel, null)
+                    .show()
+            }
         }
     }
 

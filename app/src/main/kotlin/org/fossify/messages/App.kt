@@ -15,8 +15,21 @@ import org.fossify.messages.helpers.MessagingCache
 class App : FossifyApp() {
     override val isAppLockFeatureAvailable = true
 
+    override fun onConfigurationChanged(newConfig: android.content.res.Configuration) {
+        super.onConfigurationChanged(newConfig)
+        org.fossify.messages.spam.AppPrefs.applyToResources(this)
+    }
+
     override fun onCreate() {
         super.onCreate()
+        // Notifications and receivers use the app context, so give it the chosen language too.
+        org.fossify.messages.spam.AppPrefs.applyToResources(this)
+        // Every AppCompat screen (ours and the shared Fossify library's) follows this.
+        val code = org.fossify.messages.spam.AppPrefs.lang(this)
+        androidx.appcompat.app.AppCompatDelegate.setApplicationLocales(
+            if (code.isEmpty()) androidx.core.os.LocaleListCompat.getEmptyLocaleList()
+            else androidx.core.os.LocaleListCompat.forLanguageTags(code)
+        )
         if (hasPermission(PERMISSION_READ_CONTACTS)) {
             listOf(
                 ContactsContract.Contacts.CONTENT_URI,
