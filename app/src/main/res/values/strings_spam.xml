@@ -27,7 +27,8 @@ Tap a rule to delete it.</string>
     <string name="spam_add_rule">New rule</string>
     <string name="spam_rule_sender_hint">Sender (e.g. Snapp) – empty = anyone</string>
     <string name="spam_rule_keyword_hint">Word in text (e.g. discount) – empty = any</string>
-    <string name="spam_rule_allow_switch">Always allow (off = always spam)</string>
+    <string name="spam_rule_apply_allow">%d messages in the spam folder match this rule. Move them back to the inbox?</string>
+    <string name="spam_rule_apply_block">%d messages in the inbox match this rule. Move them to the spam folder?</string>
     <string name="spam_rule_allow">✅ Always allow</string>
     <string name="spam_rule_block">⛔ Always spam</string>
     <string name="spam_rule_detail">Sender: %1$s

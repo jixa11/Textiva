@@ -67,6 +67,13 @@ object SpamClassifier {
             .map { Triple(it.allow, it.sender.lowercase(), norm(it.keyword)) }
             .also { rulesCache = it }
 
+    /** Same matching as [check] uses for user rules: sender contains [sender] AND text contains [keyword]. */
+    fun ruleMatches(sender: String, keyword: String, address: String?, body: String?): Boolean {
+        val s = sender.trim().lowercase()
+        val k = norm(keyword.trim())
+        return (s.isEmpty() || address.orEmpty().lowercase().contains(s)) && (k.isEmpty() || norm(body).contains(k))
+    }
+
     /** @return null when the message is fine, otherwise a short reason it was treated as spam. */
     fun check(context: Context, address: String?, body: String?): String? {
         val b = norm(body)

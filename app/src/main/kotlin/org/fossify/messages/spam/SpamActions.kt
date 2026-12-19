@@ -15,7 +15,7 @@ import org.fossify.messages.helpers.refreshMessages
 object SpamActions {
 
     /** Puts a spam-folder message back into the normal inbox and removes it from the folder. */
-    fun restore(context: Context, message: SpamMessage) {
+    fun restore(context: Context, message: SpamMessage, refresh: Boolean = true) {
         val threadId = context.getThreadId(message.address)
         context.insertNewSMS(
             address = message.address,
@@ -29,13 +29,33 @@ object SpamActions {
         )
         context.getConversations(threadId).firstOrNull()?.let { runCatching { context.insertOrUpdateConversation(it) } }
         SpamDb.get(context).deleteSpam(message.id)
-        refreshConversations()
+        if (refresh) refreshConversations()
     }
+
+    fun restoreAll(context: Context, messages: List<SpamMessage>): Int {
+        messages.forEach { restore(context, it, refresh = false) }
+        refreshMessages()
+        refreshConversations()
+        return messages.size
+    }
+
+    /** Spam-folder messages a new allow rule now lets through. */
+    fun findSpamFreedByRule(context: Context, rule: SpamRule): List<SpamMessage> =
+        SpamDb.get(context).spam().filter {
+            SpamClassifier.ruleMatches(rule.sender, rule.keyword, it.address, it.body) &&
+                SpamClassifier.check(context, it.address, it.body) == null
+        }
+
+    /** Inbox messages a new block rule now sends to spam. */
+    fun findInboxBlockedByRule(context: Context, rule: SpamRule): List<Found> =
+        findInbox(context) { address, body -> SpamClassifier.ruleMatches(rule.sender, rule.keyword, address, body) }
 
     /** Ads already in the inbox: (sms _id, thread_id, address, body, date, reason). */
     data class Found(val id: Long, val threadId: Long, val address: String, val body: String, val date: Long, val reason: String)
 
-    fun findOldAds(context: Context): List<Found> {
+    fun findOldAds(context: Context): List<Found> = findInbox(context) { _, _ -> true }
+
+    private fun findInbox(context: Context, filter: (String, String) -> Boolean): List<Found> {
         val out = ArrayList<Found>()
         context.contentResolver.query(
             Sms.Inbox.CONTENT_URI,
@@ -45,6 +65,7 @@ object SpamActions {
             while (c.moveToNext()) {
                 val address = c.getString(2).orEmpty()
                 val body = c.getString(3).orEmpty()
+                if (!filter(address, body)) continue
                 val reason = SpamClassifier.check(context, address, body) ?: continue
                 out.add(Found(c.getLong(0), c.getLong(1), address, body, c.getLong(4), reason))
             }

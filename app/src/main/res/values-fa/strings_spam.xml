@@ -23,7 +23,8 @@
     <string name="spam_add_rule">قانون جدید</string>
     <string name="spam_rule_sender_hint">فرستنده (مثلاً Snapp) – خالی = همه</string>
     <string name="spam_rule_keyword_hint">کلمه در متن (مثلاً تخفیف) – خالی = همه</string>
-    <string name="spam_rule_allow_switch">همیشه بیاد (خاموش = همیشه اسپم)</string>
+    <string name="spam_rule_apply_allow">%d پیام توی پوشه اسپم با این قانون جور درمیاد. برگردن به صندوق؟</string>
+    <string name="spam_rule_apply_block">%d پیام توی صندوق با این قانون جور درمیاد. برن به پوشه اسپم؟</string>
     <string name="spam_rule_allow">✅ همیشه بیاد</string>
     <string name="spam_rule_block">⛔ همیشه اسپم</string>
     <string name="spam_rule_detail">فرستنده: %1$s\nکلمه: %2$s</string>

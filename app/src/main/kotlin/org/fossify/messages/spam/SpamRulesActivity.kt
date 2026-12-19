@@ -9,6 +9,7 @@ import org.fossify.commons.extensions.beVisibleIf
 import org.fossify.commons.extensions.getAlertDialogBuilder
 import org.fossify.commons.extensions.getProperTextColor
 import org.fossify.commons.extensions.setupDialogStuff
+import org.fossify.commons.extensions.toast
 import org.fossify.commons.extensions.updateTextColors
 import org.fossify.commons.extensions.viewBinding
 import org.fossify.commons.helpers.NavigationIcon
@@ -64,6 +65,7 @@ class SpamRulesActivity : SimpleActivity() {
     private fun addRule() {
         val dialog = DialogSpamRuleBinding.inflate(layoutInflater)
         dialog.spamRuleAllow.setTextColor(getProperTextColor())
+        dialog.spamRuleBlock.setTextColor(getProperTextColor())
         getAlertDialogBuilder()
             .setPositiveButton(org.fossify.commons.R.string.ok, null)
             .setNegativeButton(org.fossify.commons.R.string.cancel, null)
@@ -73,13 +75,42 @@ class SpamRulesActivity : SimpleActivity() {
                         val sender = dialog.spamRuleSender.text?.toString().orEmpty().trim()
                         val keyword = dialog.spamRuleKeyword.text?.toString().orEmpty().trim()
                         if (sender.isNotEmpty() || keyword.isNotEmpty()) {
-                            SpamDb.get(this@SpamRulesActivity).addRule(dialog.spamRuleAllow.isChecked, sender, keyword)
+                            val allow = dialog.spamRuleAllow.isChecked
+                            SpamDb.get(this@SpamRulesActivity).addRule(allow, sender, keyword)
                             load()
+                            applyToExisting(SpamRule(0, allow, sender, keyword))
                         }
                         alert.dismiss()
                     }
                 }
             }
+    }
+
+    /**
+     * A new rule also covers messages already received: an allow rule offers to bring matching spam
+     * back to the inbox, a block rule offers to move matching inbox messages to spam.
+     */
+    private fun applyToExisting(rule: SpamRule) {
+        ensureBackgroundThread {
+            val freed = if (rule.allow) SpamActions.findSpamFreedByRule(this, rule) else emptyList()
+            val blocked = if (rule.allow) emptyList() else SpamActions.findInboxBlockedByRule(this, rule)
+            val count = freed.size + blocked.size
+            if (count == 0) return@ensureBackgroundThread
+            runOnUiThread {
+                if (isFinishing || isDestroyed) return@runOnUiThread
+                val msg = if (rule.allow) R.string.spam_rule_apply_allow else R.string.spam_rule_apply_block
+                getAlertDialogBuilder()
+                    .setMessage(getString(msg, count))
+                    .setPositiveButton(R.string.spam_move) { _, _ ->
+                        ensureBackgroundThread {
+                            val moved = if (rule.allow) SpamActions.restoreAll(this, freed) else SpamActions.moveOldAds(this, blocked)
+                            runOnUiThread { toast(getString(R.string.spam_moved, moved)) }
+                        }
+                    }
+                    .setNegativeButton(org.fossify.commons.R.string.cancel, null)
+                    .show()
+            }
+        }
     }
 
     private fun confirmDelete(rule: SpamRule) {
