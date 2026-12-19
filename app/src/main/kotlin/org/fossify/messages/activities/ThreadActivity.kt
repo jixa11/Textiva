@@ -260,6 +260,8 @@ class ThreadActivity : SimpleActivity() {
         }
 
         threadId = intent.getLongExtra(THREAD_ID, 0L)
+        perfT0 = System.currentTimeMillis()
+        perf("onCreate thread=$threadId")
         intent.getStringExtra(THREAD_TITLE)?.let {
             binding.threadToolbar.title = it
         }
@@ -430,16 +432,22 @@ class ThreadActivity : SimpleActivity() {
         }
     }
 
+    // one line per stage in logcat (tag TextivaPerf) to find slow conversation opens
+    private var perfT0 = 0L
+    private var perfDrawn = false
+    private fun perf(what: String) = android.util.Log.i("TextivaPerf", "+${System.currentTimeMillis() - perfT0}ms $what")
+
     private fun setupCachedMessages(callback: () -> Unit) {
         ensureBackgroundThread {
             messages = try {
                 if (isRecycleBin) {
                     messagesDB.getThreadMessagesFromRecycleBin(threadId)
                 } else {
+                    // +10 leaves room for scheduled messages, which sort first by date
                     if (config.useRecycleBin) {
-                        messagesDB.getNonRecycledThreadMessages(threadId)
+                        messagesDB.getLatestNonRecycledThreadMessages(threadId, MESSAGES_LIMIT + 10)
                     } else {
-                        messagesDB.getThreadMessages(threadId)
+                        messagesDB.getLatestThreadMessages(threadId, MESSAGES_LIMIT + 10)
                     }
                 }
             } catch (e: Exception) {
@@ -453,6 +461,7 @@ class ThreadActivity : SimpleActivity() {
                 messages = messages.takeLast(MESSAGES_LIMIT)
             }
 
+            perf("cached loaded n=${messages.size}")
             setupParticipants()
             setupAdapter()
 
@@ -495,6 +504,7 @@ class ThreadActivity : SimpleActivity() {
                 messages = messages.toSortedMessages()
             }
 
+            perf("provider messages n=${messages.size}")
             val providerParticipantsChanged = reconcileProviderParticipants()
             val hasParticipantWithoutName = participants.any { contact ->
                 contact.phoneNumbers.map { it.normalizedNumber }.contains(contact.name)
@@ -563,6 +573,7 @@ class ThreadActivity : SimpleActivity() {
 
             setupAdapter()
             runOnUiThread {
+                perf("thread ui")
                 setupThreadTitle()
                 setupSIMSelector()
                 callback()
@@ -619,6 +630,7 @@ class ThreadActivity : SimpleActivity() {
                             lastPosition - lastVisiblePosition == 1
                 updateMessages(latestThreadItems, if (shouldScrollToBottom) lastPosition else -1)
             }
+            if (!perfDrawn) binding.threadMessagesList.post { perfDrawn = true; perf("first draw") }
         }
 
         SimpleContactsHelper(this).getAvailableContacts(false) { contacts ->
